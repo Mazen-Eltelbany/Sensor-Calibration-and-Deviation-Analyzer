@@ -1,16 +1,42 @@
-# Ignore Visual Studio files
+
+# Visual Studio temporary files
 .vs/
-*.vcxproj.user
 *.suo
 *.user
-*.VC.db
-*.ipch
-*.log
+*.userosscache
+*.sln.docstates
+
+# Build output directories
+Debug/
+Release/
+x64/
+Win32/
+[Bb]in/
+[Oo]bj/
+
+# Compiled MASM files
 *.obj
-*.pch
 *.exe
+*.dll
+*.lib
+*.pdb
 *.ilk
 *.idb
-*.pdb
+*.pch
+*.exp
+
+# Visual Studio build logs and temporary files
 *.tlog
 *.lastbuildstate
+*.log
+*.recipe
+*.manifest
+
+# IntelliSense cache
+ipch/
+*.VC.db
+*.VC.VC.opendb
+
+# Windows temporary files
+Thumbs.db
+Desktop.ini
