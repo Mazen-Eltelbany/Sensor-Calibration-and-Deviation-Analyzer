@@ -15,7 +15,19 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="Source.asm">
+    <MASM Include="project\calibration.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
+    <MASM Include="project\data.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
+    <MASM Include="project\deviation.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
+    <MASM Include="project\output.asm">
+      <Filter>Source Files</Filter>
+    </MASM>
+    <MASM Include="main.asm">
       <Filter>Source Files</Filter>
     </MASM>
   </ItemGroup>

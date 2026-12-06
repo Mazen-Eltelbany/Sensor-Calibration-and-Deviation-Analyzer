@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Sensor Calibration and Deviation Analyzer/Sensor Calibration and Deviation Analyzer.vcxproj" />
+  <Project Path="Sensor Calibration and Deviation Analyzer/Sensor Calibration and Deviation Analyzer.vcxproj" Id="864c81ac-2136-458d-abd1-0296e8c28f0e" />
 </Solution>

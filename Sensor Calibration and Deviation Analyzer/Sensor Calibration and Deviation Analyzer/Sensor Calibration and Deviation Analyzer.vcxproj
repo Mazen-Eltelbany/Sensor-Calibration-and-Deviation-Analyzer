@@ -140,7 +140,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <MASM Include="Source.asm" />
+    <MASM Include="main.asm" />
+    <MASM Include="project\calibration.asm" />
+    <MASM Include="project\data.asm" />
+    <MASM Include="project\deviation.asm" />
+    <MASM Include="project\output.asm" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
