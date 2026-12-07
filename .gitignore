@@ -40,3 +40,10 @@ ipch/
 # Windows temporary files
 Thumbs.db
 Desktop.ini
+
+# Additional Visual Studio and MASM files
+*.sdf
+*.lst
+*.opendb
+*.vsidx
+x86/
