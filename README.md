@@ -1,30 +1,72 @@
 # Sensor Calibration and Deviation Analyzer
 
-## Application Overview
+A small 32-bit x86 assembly program that applies a fixed calibration offset to four signed sensor readings, compares each calibrated value with a reference, and reports the signed deviations and their sum.
 
-A simulated monitoring device stores four temperature readings as signed 8-bit integers. This program applies a fixed calibration correction to each reading, calculates each corrected reading's deviation from a reference temperature, and computes the total signed deviation. The corrected readings, deviations and total are stored in named memory variables and then displayed on the console as signed decimal integers.
-## Implementation Summary
-The program follows the standard four-stage structure: initialize, calculate, store, display. The inputs are `rawReadings` (SBYTE array), `correction` (SBYTE) and `referenceValue` (SWORD). The results are stored in `correctedReadings` and `deviations` (SDWORD arrays) and `totalDeviation` (SDWORD), because corrected values can exceed the 8-bit range.
-A single fixed-count `LOOP` runs four times. In each iteration, `MOVSX` sign-extends the raw reading to 32 bits in `EAX`, the sign-extended correction is added, and the result is stored in `correctedReadings[esi*4]`. The sign-extended reference value is then subtracted and the deviation is stored in `deviations[esi*4]`. `ESI` is the element index, `ECX` the loop counter, and `EDI` the running total of deviations, which is moved into `totalDeviation` after the loop. The `resultsReady` label marks the debugger breakpoint before the output stage. Inputs are never modified.
+The project is implemented in MASM and uses the Irvine32 library for console output. It is intended as an assembly-language learning exercise in signed values, sign extension, indexed arrays, loops, and arithmetic.
 
-#### Build and Execution Instructions
+## What it does
 
-### Requirements
+For each raw reading, the program calculates:
 
-- Windows with Microsoft Visual Studio.
-- The Irvine32 library.
-### Setup
+```text
+corrected reading = raw reading + correction
+deviation         = corrected reading - reference value
+total deviation   = sum of all deviations
+```
 
-1. Download The Project.
-2. **Extract Irvine32**.
-3. **Move the Irvine32 files into `C:\Irvine`**.
+The current inputs in `main.asm` are:
 
-### Build and run
+| Input | Value |
+| --- | --- |
+| Raw readings | `-128, -2, 0, 127` |
+| Calibration correction | `3` |
+| Reference value | `10` |
 
-4. Open `Sensor Calibration and Deviation Analyzer.slnx` in Visual Studio.
-5. Select the **Debug | x86** configuration (not x64).
-6. Build the project (Ctrl+Shift+B).
-7. Run it (Ctrl+F5) to see the console output.
-## Testing Summary
-- **Public tests passed:** 8/ 8
-- **Public tests failed:** 0/ 8
+With these values, the program prints:
+
+```text
+Corrected readings: -125 1 3 130
+Deviations: -135 -9 -7 120
+Total deviation: -31
+```
+
+## How it works
+
+`main.asm` runs a four-iteration calibration loop. `MOVSX` sign-extends each signed 8-bit reading and the signed 8-bit correction to 32 bits before addition. The signed 16-bit reference is also sign-extended before subtraction. Corrected readings and deviations are stored as `SDWORD` values, allowing results outside the signed 8-bit range (for example, `130`). The running total is accumulated in `EDI` and saved to `totalDeviation`.
+
+After calculation, the program prints the corrected readings, individual deviations, and total using Irvine32 output procedures. To try different inputs, edit `rawReadings`, `correction`, and `referenceValue` in the `.data` section of `main.asm`.
+
+## Project layout
+
+```text
+Sensor-Calibration-and-Deviation-Analyzer/
+├── README.md
+├── Irvine.zip
+├── assets/                                 # Project images
+└── Sensor Calibration and Deviation Analyzer/
+    ├── Sensor Calibration and Deviation Analyzer.slnx
+    └── Sensor Calibration and Deviation Analyzer/
+        ├── Sensor Calibration and Deviation Analyzer.vcxproj
+        └── main.asm
+```
+
+## Requirements
+
+- Windows
+- Visual Studio with the **Desktop development with C++** workload and MASM build customization
+- The 32-bit Irvine32 library (the project is configured to find its files in `C:\Irvine`)
+
+The repository includes `Irvine.zip`. Extract it and place the Irvine32 include and library files in `C:\Irvine`, or update the include and library paths in the Visual Studio project to match your installation.
+
+## Build and run
+
+1. Open `Sensor Calibration and Deviation Analyzer.slnx` from the `Sensor Calibration and Deviation Analyzer` folder in Visual Studio.
+2. Select the **Debug** configuration and **Win32** platform (shown as **x86** in some Visual Studio interfaces). The program uses Irvine32 and is configured for 32-bit execution.
+3. Build the solution with **Build > Build Solution** or `Ctrl+Shift+B`.
+4. Run without the debugger using `Ctrl+F5` to view the console output.
+
+## Notes
+
+- The Visual Studio project contains x64 configurations, but Irvine32 is a 32-bit library; use Win32/x86 for this program.
+- The readings and calibration correction are signed 8-bit values; the reference is a signed 16-bit value. Results are stored as signed 32-bit values.
+- This is a fixed-input demonstration: it does not read sensor values from hardware or prompt for input.
